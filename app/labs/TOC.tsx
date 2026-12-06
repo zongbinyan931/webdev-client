@@ -14,8 +14,8 @@ const LINKS = [
   { href: "https://kambaz.dev/book/ch1", label: "Chapter 1" },
   { href: "https://kambaz.dev/book/ch3", label: "Book Ch3" },
   { href: "https://kambaz.dev/book/ch4", label: "Book Ch4" },
-  { href: "https://github.com/zongbinyan931/webdev-client/tree/ch6", label: "Client GitHub" },
-  { href: "https://github.com/zongbinyan931/-webdev-server/tree/ch6", label: "Server GitHub" },
+  { href: "https://github.com/zongbinyan931/webdev-client/tree/project", label: "Client GitHub" },
+  { href: "https://github.com/zongbinyan931/-webdev-server/tree/project", label: "Server GitHub" },
   { href: "https://kambaz.dev/book/ch5", label: "Book Ch5" },
   { href: "https://kambaz.dev/book/ch6", label: "Book Ch6" },
 ];

@@ -5,6 +5,7 @@ export default function Labs() {
       <h1>Labs</h1>
       <h2>Zongbin Yan</h2>
       <p>CS5610 Web Development</p>
+      <p id="wd-section">Section: CS5610-02</p>
       <ul>
         <li>
           <Link href="/labs/lab1">Lab 1: HTML Examples</Link>
@@ -31,11 +32,20 @@ export default function Labs() {
         <li>
           <a
             id="wd-github"
-            href="https://github.com/zongbinyan931/webdev-client"
+            href="https://github.com/zongbinyan931/webdev-client/tree/project"
             target="_blank"
             rel="noreferrer"
           >
-            GitHub repository
+            Client GitHub repository
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://github.com/zongbinyan931/-webdev-server/tree/project"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Server GitHub repository
           </a>
         </li>
       </ul>
