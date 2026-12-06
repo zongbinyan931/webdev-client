@@ -8,3 +8,5 @@ export const signout = async () => { await http.post("/api/users/signout"); };
 export const updateUser = async (user: User) => clean((await http.put<User>(`/api/users/${user._id}`, user)).data);
 export const addUser = async (user: User) => clean((await http.post<User>("/api/users", user)).data);
 export const deleteUser = async (id: string) => { await http.delete(`/api/users/${id}`); };
+export const findUsers = async (filters: { role?: string; name?: string } = {}) => (await http.get<User[]>("/api/users", { params: filters })).data.map(clean);
+export const findUserById = async (id: string) => clean((await http.get<User>(`/api/users/${encodeURIComponent(id)}`)).data);

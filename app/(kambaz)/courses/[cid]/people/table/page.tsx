@@ -25,7 +25,7 @@ export default function People({
     return () => { active = false; };
   }, [cid]);
   const canEdit =
-    !currentUser || ["FACULTY", "ADMIN"].includes(currentUser.role);
+    !!currentUser && ["FACULTY", "ADMIN"].includes(currentUser.role);
   return (
     <div id="wd-people-table">
       {error && <p role="alert">{error}</p>}

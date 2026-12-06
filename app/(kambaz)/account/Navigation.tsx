@@ -6,7 +6,7 @@ export default function AccountNavigation() {
   const path = usePathname();
   const { currentUser } = useAccount();
   const links = currentUser
-    ? [["profile", "Profile"]]
+    ? [["profile", "Profile"], ...(currentUser.role === "ADMIN" ? [["users", "Users"]] : [])]
     : [
         ["signin", "Sign in"],
         ["signup", "Sign up"],

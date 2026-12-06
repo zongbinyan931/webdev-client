@@ -9,13 +9,15 @@ const LINKS = [
   { href: "/labs/lab3", label: "Lab 3" },
   { href: "/labs/lab4", label: "Lab 4" },
   { href: "/labs/lab5", label: "Lab 5" },
+  { href: "/labs/lab6", label: "Lab 6" },
   { href: "/", label: "Kambaz" },
   { href: "https://kambaz.dev/book/ch1", label: "Chapter 1" },
   { href: "https://kambaz.dev/book/ch3", label: "Book Ch3" },
   { href: "https://kambaz.dev/book/ch4", label: "Book Ch4" },
-  { href: "https://github.com/zongbinyan931/webdev-client/tree/a5", label: "Client GitHub" },
-  { href: "https://github.com/zongbinyan931/-webdev-server/tree/a5", label: "Server GitHub" },
+  { href: "https://github.com/zongbinyan931/webdev-client/tree/ch6", label: "Client GitHub" },
+  { href: "https://github.com/zongbinyan931/-webdev-server/tree/ch6", label: "Server GitHub" },
   { href: "https://kambaz.dev/book/ch5", label: "Book Ch5" },
+  { href: "https://kambaz.dev/book/ch6", label: "Book Ch6" },
 ];
 export default function TOC() {
   const pathname = usePathname();

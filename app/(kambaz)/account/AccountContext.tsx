@@ -16,6 +16,7 @@ type Account = {
   signin: (username: string, password: string) => Promise<void>;
   signup: (user: User) => Promise<void>;
   signout: () => Promise<void>;
+  refreshProfile: () => Promise<void>;
   updateUser: (user: User) => Promise<User>;
   addUser: (user: User) => Promise<User>;
   deleteUser: (id: string) => Promise<void>;
@@ -61,6 +62,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
     signin: async (username, password) => acceptUser(await client.signin(username, password)),
     signup: async (user) => acceptUser(await client.signup(user)),
     signout: async () => { await client.signout(); clear(); setCurrentUser(null); },
+    refreshProfile: async () => { setCurrentUser(await client.profile()); },
     addUser: client.addUser,
     updateUser: async (user) => {
       const saved = await client.updateUser(user);
