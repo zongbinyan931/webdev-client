@@ -1,0 +1,12 @@
+import { http } from "@/lib/http";
+import type { AttemptInProgress, AttemptResult, GradedQuiz, Quiz } from "@/lib/types";
+export const findQuizzesForCourse = async (cid: string) => (await http.get<Quiz[]>(`/api/courses/${cid}/quizzes`)).data;
+export const findQuiz = async (qid: string) => (await http.get<Quiz>(`/api/quizzes/${qid}`)).data;
+export const createQuiz = async (cid: string, quiz: Partial<Quiz> = {}) => (await http.post<Quiz>(`/api/courses/${cid}/quizzes`, quiz)).data;
+export const updateQuiz = async (qid: string, quiz: Partial<Quiz>) => (await http.put<Quiz>(`/api/quizzes/${qid}`, quiz)).data;
+export const deleteQuiz = async (qid: string) => { await http.delete(`/api/quizzes/${qid}`); };
+export const startAttempt = async (qid: string, accessCode?: string) => (await http.post<AttemptInProgress>(`/api/quizzes/${qid}/attempts`, { accessCode })).data;
+export const saveAnswers = async (atid: string, answers: Record<string, string>) => (await http.put<{ savedAt: string }>(`/api/attempts/${atid}`, { answers })).data;
+export const submitAttempt = async (atid: string, answers: Record<string, string>) => (await http.post<AttemptResult>(`/api/attempts/${atid}/submit`, { answers })).data;
+export const findLatestAttempt = async (qid: string) => (await http.get<AttemptResult>(`/api/quizzes/${qid}/attempts/latest`)).data;
+export const previewQuiz = async (qid: string, answers: Record<string, string>) => (await http.post<GradedQuiz>(`/api/quizzes/${qid}/preview`, { answers })).data;

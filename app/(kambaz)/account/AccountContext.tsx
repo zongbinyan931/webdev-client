@@ -6,6 +6,7 @@ import { errorMessage } from "@/lib/http";
 import * as client from "./client";
 import { useEnrollmentsStore } from "../store/enrollmentsStore";
 import { useCoursesStore } from "../store/coursesStore";
+import { useQuizzesStore } from "../store/quizzesStore";
 export type { User } from "@/lib/types";
 export const emptyUser: User = {
   _id: "", username: "", password: "", firstName: "", lastName: "", email: "", dob: "",
@@ -35,6 +36,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
   const loadEnrollments = useEnrollmentsStore((state) => state.loadEnrollments);
   const clear = useEnrollmentsStore((state) => state.clear);
   const loadCourses = useCoursesStore((state) => state.loadCourses);
+  const resetQuizzes = useQuizzesStore((state) => state.reset);
   useEffect(() => {
     let active = true;
     void loadCourses();
@@ -54,6 +56,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
     return () => { active = false; };
   }, [loadCourses, loadEnrollments, clear, retry]);
   async function acceptUser(user: User) {
+    resetQuizzes();
     await loadEnrollments(user._id);
     setCurrentUser(user); setError("");
   }
@@ -61,7 +64,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
     currentUser, pending,
     signin: async (username, password) => acceptUser(await client.signin(username, password)),
     signup: async (user) => acceptUser(await client.signup(user)),
-    signout: async () => { await client.signout(); clear(); setCurrentUser(null); },
+    signout: async () => { await client.signout(); clear(); resetQuizzes(); setCurrentUser(null); },
     refreshProfile: async () => { setCurrentUser(await client.profile()); },
     addUser: client.addUser,
     updateUser: async (user) => {
@@ -69,7 +72,7 @@ export default function AccountProvider({ children }: { children: ReactNode }) {
       if (currentUser?._id === saved._id) setCurrentUser(saved);
       return saved;
     },
-    deleteUser: async (id) => { await client.deleteUser(id); if (currentUser?._id === id) { clear(); setCurrentUser(null); } },
+    deleteUser: async (id) => { await client.deleteUser(id); if (currentUser?._id === id) { clear(); resetQuizzes(); setCurrentUser(null); } },
   }}>
     {error && <p role="alert" className="m-3 rounded bg-red-100 p-3 text-red-800">{error} <button onClick={() => { setPending(true); setRetry(retry + 1); }}>Retry</button></p>}
     {children}

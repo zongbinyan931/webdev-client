@@ -74,3 +74,28 @@ body:has(#wd-kambaz) { margin:0; }
 @media(max-width:600px){.wd-editor-row{grid-template-columns:1fr;gap:4px}.wd-editor-row > div:first-child{text-align:left;}#wd-kambaz h1{font-size:1.6rem;}}
 
 #wd-kambaz-account main a.bg-blue-600 {color:white;text-decoration:none;}
+
+/* Quizzes */
+.wd-button {display:inline-flex;align-items:center;gap:6px;border:1px solid #ccc;border-radius:4px;padding:8px 16px;background:#f5f5f5;color:#222;text-decoration:none;}
+.wd-button:hover {background:#e9e9e9;}
+.wd-button:disabled {opacity:.6;cursor:not-allowed;}
+.wd-button.wd-button-primary {background:#c7192b;border-color:#c7192b;color:white;}
+#wd-quiz-editor input:not([type=checkbox]):not([type=radio]),#wd-quiz-editor select,.wd-question-editor input:not([type=radio]),.wd-question-editor select {box-sizing:border-box;max-width:100%;border:1px solid #c7c7c7;border-radius:4px;padding:8px 10px;background:white;min-width:0;}
+#wd-quiz-editor .wd-editor-row > :first-child {text-align:right;padding-top:8px;font-weight:600;}
+#wd-quiz-panel-details fieldset {border:1px solid #ccc;border-radius:4px;padding:16px;margin:0;}
+.wd-icon-button {border:0;background:transparent;}
+#wd-quiz-editor input[type=checkbox],#wd-quiz-editor input[type=radio] {accent-color:#2563eb;}
+.wd-rich-text > :first-child {margin-top:0;}
+.wd-rich-text > :last-child {margin-bottom:0;}
+.wd-rich-text p {margin:0 0 .6rem;}
+.wd-rich-text ul,.wd-rich-text ol {padding-left:1.5rem;margin:0 0 .6rem;}
+.wd-rich-text ul {list-style:disc;}
+.wd-rich-text ol {list-style:decimal;}
+.wd-rich-text blockquote {border-left:3px solid #ccc;margin:0 0 .6rem;padding-left:.75rem;color:#555;}
+.wd-rich-text pre {background:#f3f3f3;border-radius:4px;padding:.6rem;overflow-x:auto;}
+.wd-rich-text code {font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;}
+.wd-rich-text h2,.wd-rich-text h3,.wd-rich-text h4 {font-weight:600;margin:.8rem 0 .4rem;}
+.wd-rich-text a {color:#2563eb;text-decoration:underline;}
+.wd-rte-content {min-height:120px;padding:10px 12px;outline:none;}
+.wd-rte:focus-within {border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.2);}
+@media(max-width:600px){#wd-quiz-editor .wd-editor-row > :first-child{text-align:left;}}

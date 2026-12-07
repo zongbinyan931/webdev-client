@@ -20,11 +20,14 @@ export default function Dashboard() {
   }
   const canEdit =
     !currentUser || ["FACULTY", "ADMIN"].includes(currentUser.role);
+  const student = !!currentUser && !canEdit;
+  // Creating a course enrolls its creator, so faculty see the courses they created; students see their
+  // enrollments unless they are browsing courses to enroll in; administrators see every course.
   const visible = courses.filter(
     (c) =>
       !currentUser ||
-      canEdit ||
-      all ||
+      currentUser.role === "ADMIN" ||
+      (student && all) ||
       enrollments.some((e) => e.user === currentUser._id && e.course === c._id),
   );
   return (
@@ -32,7 +35,7 @@ export default function Dashboard() {
       <h1 id="wd-dashboard-title">Dashboard</h1>
       {!loaded && <p role="status">Loading courses…</p>}
       {error && <p role="alert">{error} <button onClick={() => void loadCourses()}>Retry</button></p>}
-      {currentUser && (
+      {student && (
         <button
           id="wd-enrollments-toggle"
           className="my-2 rounded bg-blue-600 px-3 py-2 text-white"
@@ -157,7 +160,7 @@ export default function Dashboard() {
                   </button>
                 </>
               )}
-              {currentUser &&
+              {student &&
                 (enrollments.some(
                   (e) => e.user === currentUser._id && e.course === c._id,
                 ) ? (
@@ -182,7 +185,7 @@ export default function Dashboard() {
         ))}
       </div>
       {loaded && !error && visible.length === 0 && (
-        <p>No enrolled courses. Select Enrollments to browse courses.</p>
+        <p>{student ? "No enrolled courses. Select Enrollments to browse courses." : "No courses yet. Add a course above."}</p>
       )}
     </div>
   );
